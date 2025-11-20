@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 style="text-align: center;">Add Milk Entry</h2>
+
+<div style="display: flex; justify-content: center;">
+  <form method="post" style="width: 400px;">{% csrf_token %}
+    <table>
+        {{ form.as_table }}
+    </table>
+    
+    <div style="text-align: center; margin-top: 10px;">
+      <button type="submit" class="btn btn-primary"style="width:100px;">Update</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

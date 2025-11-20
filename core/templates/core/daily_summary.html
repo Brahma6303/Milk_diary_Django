@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+{% block content %}
+
+<div class="container " style="color:white">
+  <div class="row mt-2">
+    <div class="col-6 d-flex flex-direction:row justify-content-start">
+      <form method="get">
+        <label style="font-size: large;font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Select Date:</label>
+        <input type="date" name="date" value="{{ selected_date|date:'Y-m-d' }}">
+        <button type="submit" class="btn btn-primary" style="padding:4px;width:100px;height: auto;font-size: 15px;font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Filter</button>
+      </form>
+      
+    </div>
+    <div class="col-6">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-warning">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+    </div>
+  </div>
+  <div class="row mt-4">
+    <div class="col-12">
+      <table>
+        <tr>
+          <th >Date</th>
+          <th >AM Liters</th>
+          <th>PM Liters</th>
+          <th>Total Liters</th>
+          <th>Total Amount</th>
+        </tr>
+        <tr >
+          <td>{{ selected_date }}</td>
+          <td>{{ total_am }}</td>
+          <td>{{ total_pm }}</td>
+          <td>{{ total_liters }}</td>
+          <td>₹{{ total_amount }}</td>
+        </tr>
+      </table>
+
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+  
+    {% for farmer, entries in farmer_entries.items %}
+    <table >
+    
+    <tr><th>S.No</th><th>Farmers</th><th>Shift</th><th>Liters</th><th>Fat</th><th>Rate</th><th>Amount</th><th>Edit Milk Entry</th><th>Delete Milk Entry</th></tr>
+    
+    {% for e in entries %}
+        <tr>
+        <td>{{farmer.serial_number}}</td>
+        <td><a href="{% url 'farmer_detail' farmer.id %}">{{farmer.name}}</a></td>
+        <td>{{ e.shift }}</td>
+        <td>{{ e.liters }}</td>
+        <td>{{ e.fat }}</td>
+        <td>{{ e.rate }}</td>
+        <td>{{ e.amount }}</td>
+        <td><a href="{% url 'edit_entry' e.id %}">✏️ Edit</a></td>
+        <td><a href="{% url 'delete-entry' e.id %}">✏️ Delete</a></td>
+        
+
+        </tr>
+        {% endfor %}
+  </table>
+   
+
+  
+{% endfor %}
+
+{% endblock %}

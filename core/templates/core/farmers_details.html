@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<table class="mt-2">
+    <tr>
+        <th>S.No</th>
+        <th>Names</th>
+        <th>Edit</th>
+        <th>Delete</th>
+        
+    </tr>
+    {% for farmer in farmers %}
+    <tr>
+        <td>
+            {{farmer.serial_number}}
+
+        </td>
+        <td>
+            <a href="{% url 'farmer_detail' farmer.id %}">{{farmer.name}}</a>
+        </td>
+        <td>
+            <a href="{% url 'edit_farmer' farmer.id %}">Edit</a>
+
+        </td>
+        <td>
+            <a href="{% url 'delete-farmer' farmer.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock content %}

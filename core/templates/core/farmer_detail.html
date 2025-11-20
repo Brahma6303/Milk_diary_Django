@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 style="text-align: center;">Milk Summary for ({{farmer.serial_number}}) .{{ farmer.name }}</h2>
+
+<form method="get">
+  <label>Select Period:</label>
+  <select name="period" style="border: 2px solid greenyellow;">
+    <option value="1-10" {% if period == '1-10' %}selected{% endif %}>1st–10th</option>
+    <option value="11-20" {% if period == '11-20' %}selected{% endif %}>11th–20th</option>
+    <option value="21-end" {% if period == '21-end' %}selected{% endif %}>21st–End</option>
+  </select>
+  <button type="submit" class="btn btn-primary" style="width:100px;">Filter</button>
+</form>
+
+<h3>📅 Summary for {{ start_date }} to {{ end_date }}</h3>
+<ul>
+  <li><strong>Total Liters:</strong> {{ total_liters }}</li>
+  
+  <li><strong>Total Fat:</strong> {{ total_fat }}</li>
+  <li><strong>Average Rate:</strong> ₹{{ avg_rate }}</li>
+  <li><strong>Total Amount:</strong> ₹{{ total_amount }}</li>
+</ul>
+
+<h3>🧾 Entries in Selected Period</h3>
+<table>
+  <tr>
+    <th>Date</th><th>Shift</th><th>Liters</th><th>Fat</th><th>Rate</th><th>Amount</th>
+  </tr>
+  {% for e in filtered_entries %}
+  <tr>
+    <td>{{ e.date }}</td>
+    <td>{{ e.shift }}</td>
+    <td>{{ e.liters }}</td>
+    <td>{{ e.fat }}</td>
+    <td>{{ e.rate }}</td>
+    <td>{{ e.amount }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>📜 All Entries</h3>
+<table>
+  <tr>
+    <th>Date</th><th>Shift</th><th>Liters</th><th>Fat</th><th>Rate</th><th>Amount</th>
+  </tr>
+  {% for e in entries %}
+  <tr>
+    <td>{{ e.date }}</td>
+    <td>{{ e.shift }}</td>
+    <td>{{ e.liters }}</td>
+    <td>{{ e.fat }}</td>
+    <td>{{ e.rate }}</td>
+    <td>{{ e.amount }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 style="text-align: center;">Add New Farmer</h2>
+
+<div style="display: flex; justify-content: center;">
+  <form method="post">{% csrf_token %}
+    <table>
+      {{ form.as_table }}
+    </table>
+    <div style="text-align: center; margin-top: 10px;">
+      <button type="submit" class="btn btn-primary" style="width:100px;">Save</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+<form method="get" >
+  <label>Select Period:</label>
+  <select name="period" style="border:2px solid greenyellow">
+    <option value="1-10" {% if period == '1-10' %}selected{% endif %}>1st–10th</option>
+    <option value="11-20" {% if period == '11-20' %}selected{% endif %}>11th–20th</option>
+    <option value="21-end" {% if period == '21-end' %}selected{% endif %}>21st–End</option>
+  </select>
+  <button type="submit" class="btn btn-primary" style="width:100px;">Filter</button>
+</form>
+<h2>10-Day Summary ({{ start_date }} to {{ end_date }})</h2>
+<p><strong>Total Liters:</strong> {{ total_liters }}</p>
+<p><strong>Total Fat:</strong> {{ total_fat }}</p>
+<p><strong>Total Amount:</strong> ₹{{ total_amount }}</p>
+
+<h3>Farmer-wise Breakdown</h3>
+<table>
+  <tr><th>S.No</th><th>Farmer</th><th>Liters</th><th>Fat</th><th>Amount</th></tr>
+  {% for farmer, data in farmer_totals.items %}
+  <tr>
+    <td>{{farmer.serial_number}}</td>
+    <td><a href="{% url 'farmer_detail' farmer.id %}">{{ farmer.name }}</a></td>
+    <td>{{ data.liters }}</td>
+    <td>{{ data.fat }}</td>
+    <td>₹{{ data.amount }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}
