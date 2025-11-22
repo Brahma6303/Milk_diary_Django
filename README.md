@@ -14,8 +14,7 @@ I created this project to digitize that workflow and make it easier for him to:
 - HTML/CSS + Bootstrap
 - Deployed on PythonAnywhere
 
-## 🌐 Live Demo
-[https://kannasrinu.pythonanywhere.com](https://kannasrinu.pythonanywhere.com)
+
 
 ## 📌 Why This Project Matters
 This isn’t just a portfolio piece — it’s a real tool for my family and a stepping stone in my journey from business development to full stack development.
